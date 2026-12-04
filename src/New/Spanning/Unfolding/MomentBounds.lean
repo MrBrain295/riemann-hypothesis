@@ -418,7 +418,7 @@ lemma sum_leadingMinor_eq_zero_le {V : Type*} [NormedAddCommGroup V]
     _ ≤ 2 * total + card (ResField w.val) ^ card (Fin l.castSucc) *
         √(card (ResField w.val) ^ card 𝔰.BesselIndex) * (total / stabFactor) :=
       card_mul_sum_det_eq_zero_le π e (J * e) (fun s ↦ h_nonneg s) (fun a b ↦ h_posType a b) _
-        (by positivity) h_fix_vector h_fix_form
+        (div_nonneg h_total_nonneg (by positivity)) h_fix_vector h_fix_form
     _ ≤ 2 * total + stabFactor * (total / stabFactor) := by
       grw [h_card, Fintype.card_fin, Fin.val_castSucc, levelPrime_pow_mul_sqrt_le]
     _ = 3 * total := by field
